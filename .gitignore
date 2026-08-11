@@ -1,0 +1,36 @@
+# Ignore heavy AI models
+Shared/models/*.gguf
+Shared/models/ollama_data/
+Shared/models/installed-models.txt
+Shared/models/Modelfile*
+Shared/.ollama-runtime
+Shared/models
+Shared/vendor
+
+# Ignore private chat history and local settings
+Shared/chat_data/
+
+# Ignore downloaded binaries and runtimes
+Shared/python/
+Shared/node/
+Shared/bin/
+# Engine runtimes are hundreds of MB of DLLs (ggml-cuda.dll alone is 93 MB).
+# Installers fetch these; they must never enter git history.
+Shared/bin-v*/
+Shared/bin_backup_*/
+Shared/lib/
+Shared/*.zip
+Shared/*.tar.gz
+Shared/logs/
+
+# Web UI source build artifacts. WebUI/ is the source; the shipped build
+# lives in Shared/webui/ and IS committed so the USB runs without a toolchain.
+WebUI/node_modules/
+WebUI/.next/
+WebUI/next-env.d.ts
+WebUI/*.tsbuildinfo
+
+# Ignore Windows system files
+Thumbs.db
+Desktop.ini
+.DS_Store

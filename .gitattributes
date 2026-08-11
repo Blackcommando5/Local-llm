@@ -1,0 +1,13 @@
+# Shared/webui is generated Next.js output that is committed so the USB drive
+# runs without a toolchain. Git must not rewrite line endings inside it: the
+# server bundles, RSC payloads and font/wasm assets are byte-exact artifacts,
+# and CRLF conversion on checkout corrupts them.
+Shared/webui/** -text -diff linguist-generated
+
+# Shell scripts must keep LF or they fail on Linux/macOS with a bad interpreter.
+*.sh text eol=lf
+Mac/*.command text eol=lf
+
+# Batch files need CRLF to parse reliably on Windows.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
